@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FastbootX | Premium Solutions</title>
+    <style>
+        :root {
+            --bg: #050505;
+            --card-bg: rgba(255, 255, 255, 0.05); 
+            --accent: #00f2ff; 
+            --text: #ffffff;
+            --text-dim: #999;
+            --border: rgba(255, 255, 255, 0.1); 
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* КУРСОР */
+        @media (pointer: fine) {
+            * { cursor: none !important; }
+            #cursor-dot, #cursor-glow { display: block !important; }
+        }
+
+        body::before {
+            content: "";
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://grainy-gradients.vercel.app/noise.svg');
+            opacity: 0.15; pointer-events: none; z-index: 9999;
+        }
+
+        #cursor-dot {
+            width: 8px; height: 8px; background: var(--accent);
+            border-radius: 50%; position: fixed; pointer-events: none;
+            z-index: 10000; display: none; transform: translate(-50%, -50%);
+        }
+        #cursor-glow {
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(0,242,255,0.1) 0%, transparent 70%);
+            position: fixed; pointer-events: none; z-index: 9998; 
+            display: none; transform: translate(-50%, -50%);
+        }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 40px 20px; }
+
+        header {
+            padding: 30px; text-align: center;
+            text-transform: uppercase; letter-spacing: 4px;
+            font-weight: 900; border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(10px);
+        }
+
+        .hero {
+            height: 40vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 4.5rem); line-height: 1.1;
+            background: linear-gradient(to bottom, #fff, #555);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+
+        .marquee {
+            width: 100vw; overflow: hidden; white-space: nowrap;
+            padding: 20px 0; border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            background: rgba(255,255,255,0.02); margin-bottom: 60px;
+        }
+        .marquee-content {
+            display: inline-block; animation: marquee 25s linear infinite;
+            font-size: 1rem; font-weight: 900; text-transform: uppercase;
+            letter-spacing: 5px; color: rgba(255,255,255,0.15);
+        }
+        @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+        .trust-section {
+            display: grid; grid-template-columns: 1.2fr 0.8fr;
+            gap: 60px; margin: 80px 0; align-items: center;
+        }
+        .trust-content h2 { font-size: 2.5rem; margin-bottom: 25px; color: #fff; line-height: 1.2; }
+        .trust-content p { color: var(--text-dim); margin-bottom: 20px; font-size: 1.1rem; }
+        .trust-content b { color: var(--accent); }
+
+        .trust-cards { display: flex; flex-direction: column; gap: 15px; }
+        .trust-mini-card {
+            background: var(--card-bg); border: 1px solid var(--border);
+            padding: 25px; border-radius: 20px; transition: 0.3s;
+        }
+        .trust-mini-card:hover { border-color: var(--accent); transform: translateX(10px); }
+        .trust-mini-card h4 { color: var(--accent); margin-bottom: 5px; text-transform: uppercase; font-size: 0.8rem; }
+        .trust-mini-card p { font-size: 0.95rem; font-weight: 500; }
+
+        .section-title { text-align: center; margin: 100px 0 60px; }
+        .section-title h2 {
+            font-size: 2.5rem; text-transform: uppercase; letter-spacing: 8px;
+            margin-bottom: 10px; background: linear-gradient(to right, #fff, var(--accent), #fff);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .section-title .line { width: 80px; height: 2px; background: var(--accent); margin: 0 auto; box-shadow: 0 0 15px var(--accent); }
+
+        .services-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px; margin-bottom: 100px;
+        }
+        .card {
+            background: var(--card-bg); border: 1px solid var(--border);
+            padding: 35px; border-radius: 28px; backdrop-filter: blur(20px);
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex; flex-direction: column;
+        }
+        .card:hover { transform: translateY(-10px); border-color: var(--accent); background: rgba(255, 255, 255, 0.08); }
+        .card h3 { margin-bottom: 15px; font-size: 1.6rem; color: var(--accent); }
+        .card-list { list-style: none; margin-top: 15px; }
+        .card-list li { color: var(--text-dim); font-size: 0.9rem; margin-bottom: 8px; display: flex; align-items: flex-start; }
+        .card-list li::before { content: "—"; color: var(--accent); margin-right: 10px; font-weight: bold; }
+
+        .form-section {
+            background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border);
+            border-radius: 35px; padding: 40px; max-width: 500px; margin: 100px auto;
+            backdrop-filter: blur(20px); text-align: center;
+        }
+        input, textarea {
+            width: 100%; background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border); padding: 18px;
+            border-radius: 15px; color: white; margin-bottom: 15px; outline: none;
+            font-family: inherit; resize: none; font-size: 16px;
+        }
+        .submit-btn {
+            width: 100%; padding: 20px; background: #fff; color: #000;
+            border: none; border-radius: 15px; font-weight: 800;
+            text-transform: uppercase; cursor: pointer; transition: 0.3s;
+        }
+        .submit-btn:hover { background: var(--accent); box-shadow: 0 0 40px rgba(0, 242, 255, 0.4); }
+
+        footer { padding: 40px; text-align: center; color: #444; font-size: 0.8rem; border-top: 1px solid var(--border); }
+        
+        .reveal { opacity: 0; transform: translateY(30px); transition: 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 900px) {
+            .trust-section { grid-template-columns: 1fr; text-align: center; }
+        }
+        @media (max-width: 600px) {
+            .container { padding: 20px 15px; }
+            .section-title h2 { font-size: 1.8rem; letter-spacing: 4px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="cursor-dot"></div>
+    <div id="cursor-glow"></div>
+
+    <header>Fastboot.X</header>
+
+    <div class="container">
+        <section class="hero reveal">
+            <h1>CRAFTING<br>DIGITAL EDGE</h1>
+            <p style="color: var(--text-dim)">Делаем быстро, отдаем навсегда. Ваш проект в надежных руках.</p>
+        </section>
+    </div>
+
+    <div class="marquee">
+        <div class="marquee-content">
+            MODERN STACK &nbsp;•&nbsp; PIXEL PERFECT &nbsp;•&nbsp; FAST DELIVERY &nbsp;•&nbsp; NO BUGS &nbsp;•&nbsp; PREMIUM UI &nbsp;•&nbsp; CLEAN CODE &nbsp;•&nbsp; MODERN STACK &nbsp;•&nbsp; PIXEL PERFECT &nbsp;•&nbsp; FAST DELIVERY &nbsp;•&nbsp; NO BUGS &nbsp;•&nbsp; PREMIUM UI &nbsp;•&nbsp; CLEAN CODE &nbsp;•&nbsp;
+        </div>
+    </div>
+
+    <div class="container">
+        <section class="trust-section reveal">
+            <div class="trust-content">
+                <h2>Мы не рисуем макеты.<br>Мы <b>создаём результат.</b></h2>
+                <p>Красивый сайт бесполезен, если он работает медленно. Мы разрабатываем <b>высокотехнологичные решения</b>, которые выделяют вас среди конкурентов и заставляют клиентов возвращаться.</p>
+                <p>Работая с нами, вы получаете прямую связь без посредников, <b>чистую архитектуру</b> и продукт, который готов к масштабированию прямо сейчас.</p>
+            </div>
+            <div class="trust-cards">
+                <div class="trust-mini-card">
+                    <h4>Производительность</h4>
+                    <p>Высокая отказоустойчивость.</p>
+                </div>
+                <div class="trust-mini-card">
+                    <h4>Технологии</h4>
+                    <p>Только актуальный и быстрый стек.</p>
+                </div>
+                <div class="trust-mini-card">
+                    <h4>Гарантии</h4>
+                    <p>Фиксированные сроки и четкие ТЗ.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-title reveal">
+            <h2>Наши Услуги</h2>
+            <div class="line"></div>
+        </div>
+
+        <div class="services-grid">
+            <div class="card reveal" onclick="selectService('Сайт под ключ')">
+                <h3>Сайты</h3>
+                <p>Уникальные лендинги и мощные веб-системы.</p>
+                <ul class="card-list">
+                    <li>Идеальный UX/UI</li>
+                    <li>Мобильный приоритет</li>
+                    <li>SEO-подготовка</li>
+                </ul>
+            </div>
+            <div class="card reveal" onclick="selectService('UI/UX Дизайн')">
+                <h3>Дизайны</h3>
+                <p>Интерфейсы, вызывающие привыкание.</p>
+                <ul class="card-list">
+                    <li>Анализ конкурентов</li>
+                    <li>Прототипирование</li>
+                    <li>Авторский стиль</li>
+                </ul>
+            </div>
+            <div class="card reveal" onclick="selectService('Технические Правки')">
+                <h3>Правки</h3>
+                <p>Реанимация и ускорение ваших проектов.</p>
+                <ul class="card-list">
+                    <li>Чистка кода от мусора</li>
+                    <li>Оптимизация PageSpeed</li>
+                    <li>Новый функционал</li>
+                </ul>
+            </div>
+            <div class="card reveal" onclick="selectService('Индивидуальный Проект')">
+                <h3>Проект</h3>
+                <p>Разработка под ваши личные бизнес-задачи.</p>
+                <ul class="card-list">
+                    <li>Сложная логика</li>
+                    <li>Автоматизация</li>
+                    <li>Масштабируемость</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="form-section reveal" id="contact">
+            <h2>Запустить проект</h2>
+            <p style="color: var(--text-dim); margin-bottom: 20px;">Оставьте заявку, и мы начнём обсуждение прямо сейчас.</p>
+            <form id="tgForm">
+                <input type="text" id="serviceInput" placeholder="Какая услуга вас интересует?" required>
+                <textarea id="descInput" placeholder="Расскажите вкратце о вашей задаче..." rows="4" required></textarea>
+                <button type="submit" class="submit-btn">Оставить заявку</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>&copy; 2026 Fastboot.X — Сделано для тех, кто ценит качество.</footer>
+
+    <script>
+        const telegramUser = 'shekerskyi';
+        const dot = document.getElementById('cursor-dot');
+        const glow = document.getElementById('cursor-glow');
+        
+        window.addEventListener('mousemove', (e) => {
+            dot.style.left = e.clientX + 'px';
+            dot.style.top = e.clientY + 'px';
+            glow.style.left = e.clientX + 'px';
+            glow.style.top = e.clientY + 'px';
+        });
+
+        function selectService(name) {
+            document.getElementById('serviceInput').value = name;
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        document.getElementById('tgForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const message = `🔥 Новый запрос на проект!\n\n🔹 Услуга: ${document.getElementById('serviceInput').value}\n🔹 Суть задачи: ${document.getElementById('descInput').value}`;
+            window.open(`https://t.me/${telegramUser}?text=${encodeURIComponent(message)}`, '_blank');
+        });
+
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                if (reveals[i].getBoundingClientRect().top < windowHeight - 50) reveals[i].classList.add("active");
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal();
+    </script>
+</body>
+</html>
